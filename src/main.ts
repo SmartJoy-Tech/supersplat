@@ -15,6 +15,7 @@ import { Scene } from './scene';
 import { getSceneConfig } from './scene-config';
 import { registerSelectionEvents } from './selection';
 import { ShortcutManager } from './shortcut-manager';
+import { registerSpatialEditorAdapter } from './spatial-editor-adapter';
 import { registerTimelineEvents } from './timeline';
 import { BoxSelection } from './tools/box-selection';
 import { BrushSelection } from './tools/brush-selection';
@@ -245,6 +246,11 @@ const main = async () => {
     registerDocEvents(scene, events);
     registerRenderEvents(scene, events);
     initFileHandler(scene, events, editorUI.appContainer.dom);
+
+    // HomeSplat SpatialEditor v1 adapter — active only when the page is
+    // loaded with `?spatial=1`. Registered after file-handler so the
+    // 'import' event is wired up before any postMessage `load` arrives.
+    registerSpatialEditorAdapter(events, scene);
 
     // load async models
     scene.start();
